@@ -8,3 +8,4 @@ node_modules
 .windsurf
 
 dist
+postgres-data
