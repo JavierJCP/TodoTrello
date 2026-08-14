@@ -1,0 +1,61 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  user
+  admin
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  role      Role
+  boards    Board[]
+}
+
+model Board {
+  id        String   @id @default(uuid())
+  title     String
+  isPublic  Boolean  @default(false)
+  owner     User     @relation(fields: [ownerId], references: [id])
+  ownerId   String
+  createdAt DateTime @default(now())
+  lists     List[]
+  cards     Card[]
+}
+
+model List {
+  id        String   @id @default(uuid())
+  title     String // ej: "Por hacer", "En progreso", "Hecho"
+  position  Int      @default(0) // orden dentro del board
+  board     Board    @relation(fields: [boardId], references: [id])
+  boardId   String
+  createdAt DateTime @default(now())
+  cards     Card[]
+}
+
+model Card {
+  id          String   @id @default(uuid())
+  title       String // título de la tarjeta
+  description String? // descripción opcional
+  position    Int      @default(0) // orden dentro de la lista
+  list        List     @relation(fields: [listId], references: [id])
+  listId      String
+  board       Board    @relation(fields: [boardId], references: [id])
+  boardId     String
+  createdAt   DateTime @default(now())
+}
