@@ -9,8 +9,8 @@ export class AuthRoutes {
     const authController = new AuthController(new AuthService());
     router.post("/register", authController.registerUserController);
     router.post("/login", authController.loginUserController);
-    router.delete("/delete/:email", authController.deleteUserController);
     router.get("/me", authMiddleware, authController.getMeController);
+    router.delete("/delete/:email", authController.deleteUserController);
     return router;
   }
 }

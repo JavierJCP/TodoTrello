@@ -32,6 +32,7 @@ export class AuthService {
       userExists.password,
     );
     if (!isValidPassword) throw CustomError.badRequest("Invalid password");
+
     const token = tokenAdapter.generate({
       id: userExists.id,
       email: userExists.email,

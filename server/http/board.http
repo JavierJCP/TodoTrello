@@ -1,0 +1,9 @@
+### create board
+POST http://localhost:3000/boards
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjcyM2ExNGRhLWY5ZjEtNGI0YS04MTczLTljOGFkZjA4Mzk4NiIsImVtYWlsIjoiYm9iQG1lLmNvbSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzg2NzQwNDI1LCJleHAiOjE3ODY3NDc2MjV9.S0axi1paWOFs937BSPrw5FKnjFz-9E16pUB2a3q1nrY
+Content-Type: application/json
+
+{
+  "title": "Mi primer tablero",
+  "isPublic": false
+}
