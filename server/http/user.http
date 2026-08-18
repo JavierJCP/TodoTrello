@@ -24,3 +24,11 @@ DELETE http://localhost:3000/users/delete/bob@me.com
 ### get me
 GET http://localhost:3000/users/me
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjcyM2ExNGRhLWY5ZjEtNGI0YS04MTczLTljOGFkZjA4Mzk4NiIsImVtYWlsIjoiYm9iQG1lLmNvbSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzg2ODEzOTk3LCJleHAiOjE3ODY4MjExOTd9.Cs0vqWKZrbA59Yk9z1EHWjZKxu1u2w1WSA4CYsxP4hc
+
+### verify email
+POST http://localhost:3000/users/verify-email
+Content-Type: application/json
+
+{
+  "token": "eb8605d99f06fd8c5bd84e6f48f2ccf51b1a02ddf2a9eb366deff11d856c6bbb"
+}

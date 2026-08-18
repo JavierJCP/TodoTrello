@@ -9,6 +9,10 @@ import {
   validateLogin,
   type LoginSchema,
 } from "../../domain/dtos/login.dto.js";
+import {
+  validateVerifyEmail,
+  type VerifyEmailSchema,
+} from "../../domain/dtos/verify-email.dto.js";
 
 export class AuthController {
   constructor(public readonly authService: AuthService) {}
@@ -51,5 +55,19 @@ export class AuthController {
   public getMeController = (req: Request, res: Response) => {
     const user = (req as any).user;
     return res.status(200).json({ user });
+  };
+
+  public verifyEmailController = (req: Request, res: Response) => {
+    const result = validateVerifyEmail(req.body as VerifyEmailSchema);
+    if (!result.success) {
+      const newError = CustomError.badRequest(JSON.parse(result.error.message));
+      return this.handleError(newError, res);
+    }
+    this.authService
+      .verifyEmail(result.data.token)
+      .then(() =>
+        res.status(200).json({ message: "Email verified successfully" }),
+      )
+      .catch((error) => this.handleError(error, res));
   };
 }

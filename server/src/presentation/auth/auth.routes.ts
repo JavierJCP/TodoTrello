@@ -10,7 +10,9 @@ export class AuthRoutes {
     router.post("/register", authController.registerUserController);
     router.post("/login", authController.loginUserController);
     router.get("/me", authMiddleware, authController.getMeController);
+    router.post("/verify-email", authController.verifyEmailController);
     router.delete("/delete/:email", authController.deleteUserController);
+
     return router;
   }
 }

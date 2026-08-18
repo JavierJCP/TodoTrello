@@ -1,0 +1,30 @@
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImM0NzM3ZDNkLTg2YWQtNDIxZi05MTY0LTA5OGFkZmUwM2Q3NiIsImVtYWlsIjoiYm9iQG1lLmNvbSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzg3MDY4NTIxLCJleHAiOjE3ODcwNzU3MjF9.-uiK8MTGfvZvSuZlLvIPeWuVwkC4sM2l_b3qQP0DO9k
+@boardId = 2ab3ad55-5506-4429-bbe2-af5ddd4484a6
+
+### create list
+POST {{baseUrl}}/boards/{{boardId}}/lists
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Por hacer"
+}
+
+### get lists of board
+GET {{baseUrl}}/boards/{{boardId}}/lists
+Authorization: Bearer {{token}}
+
+### update list (title / position)
+PATCH {{baseUrl}}/lists/{{listId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "En progreso",
+  "position": 1
+}
+
+### delete list
+DELETE {{baseUrl}}/lists/{{listId}}
+Authorization: Bearer {{token}}

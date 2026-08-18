@@ -18,20 +18,23 @@ enum Role {
 }
 
 model User {
-  id        String   @id @default(uuid())
-  name      String
-  email     String   @unique
-  password  String
-  createdAt DateTime @default(now())
-  role      Role
-  boards    Board[]
+  id                    String    @id @default(uuid())
+  name                  String
+  email                 String    @unique
+  password              String
+  createdAt             DateTime  @default(now())
+  role                  Role
+  boards                Board[]
+  emailVerified         Boolean   @default(false)
+  verificationToken     String?   @unique
+  verificationExpiresAt DateTime?
 }
 
 model Board {
   id        String   @id @default(uuid())
   title     String
   isPublic  Boolean  @default(false)
-  owner     User     @relation(fields: [ownerId], references: [id])
+  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
   ownerId   String
   createdAt DateTime @default(now())
   lists     List[]
@@ -42,7 +45,7 @@ model List {
   id        String   @id @default(uuid())
   title     String // ej: "Por hacer", "En progreso", "Hecho"
   position  Int      @default(0) // orden dentro del board
-  board     Board    @relation(fields: [boardId], references: [id])
+  board     Board    @relation(fields: [boardId], references: [id], onDelete: Cascade)
   boardId   String
   createdAt DateTime @default(now())
   cards     Card[]
@@ -53,9 +56,9 @@ model Card {
   title       String // título de la tarjeta
   description String? // descripción opcional
   position    Int      @default(0) // orden dentro de la lista
-  list        List     @relation(fields: [listId], references: [id])
+  list        List     @relation(fields: [listId], references: [id], onDelete: Cascade)
   listId      String
-  board       Board    @relation(fields: [boardId], references: [id])
+  board       Board    @relation(fields: [boardId], references: [id], onDelete: Cascade)
   boardId     String
   createdAt   DateTime @default(now())
 }

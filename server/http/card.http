@@ -1,0 +1,40 @@
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImM0NzM3ZDNkLTg2YWQtNDIxZi05MTY0LTA5OGFkZmUwM2Q3NiIsImVtYWlsIjoiYm9iQG1lLmNvbSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzg3MDY4NTIxLCJleHAiOjE3ODcwNzU3MjF9.-uiK8MTGfvZvSuZlLvIPeWuVwkC4sM2l_b3qQP0DO9k
+@listId = 556f07bd-7818-43dd-923f-cd1ae288bb11
+@cardId = <id de tu card>
+
+### create card
+POST {{baseUrl}}/lists/{{listId}}/cards
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Tarea uno",
+  "description": "opcional"
+}
+
+### get cards of list
+GET {{baseUrl}}/lists/{{listId}}/cards
+Authorization: Bearer {{token}}
+
+### update card (title / description)
+PATCH {{baseUrl}}/cards/{{cardId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Tarea uno editada"
+}
+
+### move card (siempre al final de la lista destino)
+POST {{baseUrl}}/cards/{{cardId}}/move
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "targetListId": "<id de la lista destino>"
+}
+
+### delete card
+DELETE {{baseUrl}}/cards/{{cardId}}
+Authorization: Bearer {{token}}

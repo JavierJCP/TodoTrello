@@ -10,6 +10,9 @@ export class BoardRoutes {
     router.use(authMiddleware);
     router.post("/", boardController.createBoardController);
     router.get("/", boardController.getBoardsController);
+    router.get("/:id", boardController.getBoardByIdController);
+    router.patch("/:id", boardController.updateBoardController);
+    router.delete("/:id", boardController.deleteBoardController);
     return router;
   }
 }

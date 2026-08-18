@@ -1,4 +1,5 @@
 import express, { Router } from "express";
+import cors from "cors";
 
 interface Options {
   port: number;
@@ -16,6 +17,7 @@ export class AppServer {
   async start() {
     this.app.disable("x-powered-by");
     //midlewares
+    this.app.use(cors());
     this.app.use(express.json());
     //routes
     this.app.use(this.routes);

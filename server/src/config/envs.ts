@@ -10,4 +10,9 @@ export const envs = cleanEnv(process.env, {
   POSTGRES_PASSWORD: str(),
   POSTGRES_DB: str(),
   JWT_SECRET: str(),
+  SMTP_HOST: str(),
+  SMTP_PORT: port(),
+  SMTP_USER: str(),
+  SMTP_PASS: str(),
+  FRONTEND_URL: str(),
 });

@@ -1,9 +1,35 @@
+@baseUrl = http://localhost:3000
+@token = <pega token de login aquí>
+@boardId = <id de tu board>
+
 ### create board
-POST http://localhost:3000/boards
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjcyM2ExNGRhLWY5ZjEtNGI0YS04MTczLTljOGFkZjA4Mzk4NiIsImVtYWlsIjoiYm9iQG1lLmNvbSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzg2NzQwNDI1LCJleHAiOjE3ODY3NDc2MjV9.S0axi1paWOFs937BSPrw5FKnjFz-9E16pUB2a3q1nrY
+POST {{baseUrl}}/boards
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
   "title": "Mi primer tablero",
   "isPublic": false
 }
+
+### get boards
+GET {{baseUrl}}/boards
+Authorization: Bearer {{token}}
+
+### get board by id (con lists + cards)
+GET {{baseUrl}}/boards/{{boardId}}
+Authorization: Bearer {{token}}
+
+### update board (title / isPublic)
+PATCH {{baseUrl}}/boards/{{boardId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Mi tablero editado",
+  "isPublic": true
+}
+
+### delete board
+DELETE {{baseUrl}}/boards/{{boardId}}
+Authorization: Bearer {{token}}
